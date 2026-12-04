@@ -12,40 +12,62 @@ app.use(express.static(path.join(__dirname, '..')));
 // MongoDB Connect
 mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log('MongoDB Connected'))
-  .catch(err => console.log(err));
+  .catch(err => console.log('MongoDB Error:', err));
 
-// Student Model
+// Student Model - INDEX.HTML KI MATCH AYELA CORRECT CHESA
 const studentSchema = new mongoose.Schema({
   name: String,
-  rollNo: String,
   email: String,
+  phone: String,
   course: String,
-  age: Number
-});
+  status: { type: String, default: 'Active' }
+}, { timestamps: true });
 const Student = mongoose.model('Student', studentSchema);
 
-// Homepage - Frontend chupinchali
+// Homepage
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, '..', 'index.html'));
 });
 
 // Get All Students
 app.get('/api/students', async (req, res) => {
-  const students = await Student.find();
-  res.json(students);
+  try {
+    const students = await Student.find().sort({ createdAt: -1 });
+    res.json(students);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
 // Add Student
 app.post('/api/students', async (req, res) => {
-  const student = new Student(req.body);
-  await student.save();
-  res.json(student);
+  try {
+    const student = new Student(req.body);
+    await student.save();
+    res.json(student);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
 // Delete Student
 app.delete('/api/students/:id', async (req, res) => {
-  await Student.findByIdAndDelete(req.params.id);
-  res.json({ message: 'Deleted' });
+  try {
+    await Student.findByIdAndDelete(req.params.id);
+    res.json({ message: 'Deleted' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Update Student - EDIT kosam
+app.put('/api/students/:id', async (req, res) => {
+  try {
+    const updated = await Student.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    res.json(updated);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
 const PORT = process.env.PORT || 5000;
