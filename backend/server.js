@@ -24,7 +24,7 @@ db.connect(err => {
 });
 
 app.get('/', (req, res) => {
-  res.send('Backend is running!');
+  res.sendFile(__dirname + '/index.html');
 });
 
 app.get('/api/students', (req, res) => {
