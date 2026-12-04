@@ -1,7 +1,7 @@
 // ============================================
 // STUDENTHUB - MAIN JAVASCRIPT - CONNECTED TO MONGODB
 // ============================================
-const API = "http://localhost:5000/api/students";
+const API = "https://student-management-backend-topaz.vercel.app/api/students";
 
 let students = [];
 let courses = JSON.parse(localStorage.getItem("studentHubCourses") || "[]");
@@ -28,6 +28,7 @@ async function loadStudentsFromDB() {
     try {
         const res = await fetch(API);
         students = await res.json();
+        if (!Array.isArray(students)) students = [];
     } catch (e) {
         console.log("Backend connect avvaledu:", e);
         students = [];
@@ -107,18 +108,20 @@ function setupStudentForm() {
 
         try {
             if (editId) {
-                await fetch(`${API}/${editId}`, {
+                const res = await fetch(`${API}/${editId}`, {
                     method: "PUT",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({ name, email, phone, course, status })
                 });
+                if (!res.ok) throw new Error("Update failed");
                 showStudentMessage("Student updated successfully!");
             } else {
-                await fetch(API, {
+                const res = await fetch(API, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({ name, email, phone, course, status })
                 });
+                if (!res.ok) throw new Error("Add failed");
                 showStudentMessage("Student added successfully!");
             }
         } catch (e) {
