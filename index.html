@@ -1,14 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>StudentHub - Dashboard</title>
-
     <link rel="stylesheet" href="style.css">
-
     <script src="auth.js"></script>
     <script>
         if (!checkAuthentication()) {
@@ -16,42 +12,23 @@
         }
     </script>
 </head>
-
 <body>
-
     <div class="app">
-
         <!-- SIDEBAR -->
         <aside class="sidebar">
-
             <h2 class="brand">StudentHub</h2>
-
             <nav>
-                <a href="#dashboard" class="nav-link active"
-                   data-section="dashboard">Dashboard</a>
-
-                <a href="#students" class="nav-link"
-                   data-section="students">Students</a>
-
-                <a href="#studentForm" class="nav-link"
-                   data-section="studentForm">Add Student</a>
-
-                <a href="#courses" class="nav-link"
-                   data-section="courses">Courses</a>
-
-                <a href="#settings" class="nav-link"
-                   data-section="settings">Settings</a>
+                <a href="#dashboard" class="nav-link active" data-section="dashboard">Dashboard</a>
+                <a href="#students" class="nav-link" data-section="students">Students</a>
+                <a href="#studentForm" class="nav-link" data-section="studentForm">Add Student</a>
+                <a href="#courses" class="nav-link" data-section="courses">Courses</a>
+                <a href="#settings" class="nav-link" data-section="settings">Settings</a>
             </nav>
-
-            <button class="logout-btn" onclick="logout()">
-                Logout
-            </button>
-
+            <button class="logout-btn" onclick="logout()">Logout</button>
         </aside>
 
         <!-- MAIN CONTENT -->
         <main class="main-content">
-
             <header class="topbar">
                 <div>
                     <h2>Student Management System</h2>
@@ -62,133 +39,64 @@
 
             <!-- DASHBOARD -->
             <section id="dashboard" class="content-section">
-
                 <h2>Dashboard Overview</h2>
-
                 <div class="stats-container">
-
-                    <div class="stat-card">
-                        <h3>Total Students</h3>
-                        <p id="totalStudents">0</p>
-                    </div>
-
-                    <div class="stat-card">
-                        <h3>Total Courses</h3>
-                        <p id="totalCourses">0</p>
-                    </div>
-
-                    <div class="stat-card">
-                        <h3>Active Students</h3>
-                        <p id="activeStudents">0</p>
-                    </div>
-
-                    <div class="stat-card">
-                        <h3>Inactive Students</h3>
-                        <p id="inactiveStudents">0</p>
-                    </div>
-
+                    <div class="stat-card"><h3>Total Students</h3><p id="totalStudents">0</p></div>
+                    <div class="stat-card"><h3>Total Courses</h3><p id="totalCourses">0</p></div>
+                    <div class="stat-card"><h3>Active Students</h3><p id="activeStudents">0</p></div>
+                    <div class="stat-card"><h3>Inactive Students</h3><p id="inactiveStudents">0</p></div>
                 </div>
-
                 <div class="panel">
                     <h3>Recent Students</h3>
-
                     <div class="table-wrapper">
                         <table>
-                            <thead>
-                                <tr>
-                                    <th>ID</th>
-                                    <th>Name</th>
-                                    <th>Email</th>
-                                    <th>Course</th>
-                                    <th>Status</th>
-                                </tr>
-                            </thead>
+                            <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Course</th><th>Status</th></tr></thead>
                             <tbody id="recentStudents"></tbody>
                         </table>
                     </div>
                 </div>
-
             </section>
 
             <!-- STUDENTS -->
             <section id="students" class="content-section hidden">
-
                 <h2>Students Management</h2>
-
                 <div class="panel">
-
                     <div class="toolbar">
-                        <input
-                            type="text"
-                            id="searchStudent"
-                            placeholder="Search students..."
-                        >
-
-                        <button onclick="showSection('studentForm')">
-                            + Add Student
-                        </button>
+                        <input type="text" id="searchStudent" placeholder="Search students..." oninput="searchStudents(this.value)">
+                        <button onclick="openAddStudent()">+ Add Student</button>
                     </div>
-
                     <div class="table-wrapper">
                         <table>
-                            <thead>
-                                <tr>
-                                    <th>ID</th>
-                                    <th>Name</th>
-                                    <th>Email</th>
-                                    <th>Phone</th>
-                                    <th>Course</th>
-                                    <th>Status</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-
+                            <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Course</th><th>Status</th><th>Actions</th></tr></thead>
                             <tbody id="studentTable"></tbody>
                         </table>
                     </div>
-
                 </div>
-
             </section>
 
             <!-- ADD / EDIT STUDENT -->
             <section id="studentForm" class="content-section hidden">
-
                 <h2 id="studentFormTitle">Add New Student</h2>
-
                 <div class="panel">
-
                     <form id="studentFormElement">
-
                         <input type="hidden" id="editStudentId">
-
                         <div class="form-grid">
-
                             <div class="form-group">
                                 <label for="studentName">Full Name</label>
-                                <input type="text" id="studentName"
-                                    placeholder="Enter student name" required>
+                                <input type="text" id="studentName" placeholder="Enter student name" required>
                             </div>
-
                             <div class="form-group">
                                 <label for="studentEmail">Email</label>
-                                <input type="email" id="studentEmail"
-                                    placeholder="Enter email" required>
+                                <input type="email" id="studentEmail" placeholder="Enter email" required>
                             </div>
-
                             <div class="form-group">
                                 <label for="studentPhone">Phone</label>
-                                <input type="tel" id="studentPhone"
-                                    placeholder="Enter phone number" required>
+                                <input type="tel" id="studentPhone" placeholder="Enter phone number" required>
                             </div>
-
                             <div class="form-group">
                                 <label for="studentCourse">Course</label>
-                                <select id="studentCourse" required>
-                                    <option value="">Select Course</option>
-                                </select>
+                                <select id="studentCourse" required><option value="">Select Course</option></select>
                             </div>
-
                             <div class="form-group">
                                 <label for="studentStatus">Status</label>
                                 <select id="studentStatus">
@@ -196,96 +104,54 @@
                                     <option value="Inactive">Inactive</option>
                                 </select>
                             </div>
-
                         </div>
-
-                        <button type="submit" id="saveStudentBtn">
-                            Add Student
-                        </button>
-
-                        <button type="button" class="cancel-btn"
-                            onclick="resetStudentForm()">
-                            Cancel
-                        </button>
-
+                        <button type="submit" id="saveStudentBtn">Add Student</button>
+                        <button type="button" class="cancel-btn" onclick="resetStudentForm()">Cancel</button>
                     </form>
-
                     <p id="studentMessage" class="message"></p>
-
                 </div>
-
             </section>
 
             <!-- COURSES -->
             <section id="courses" class="content-section hidden">
-
                 <h2>Courses Management</h2>
-
                 <div class="panel">
-
                     <form id="courseForm">
-
                         <div class="form-group">
                             <label for="courseName">Course Name</label>
-                            <input type="text" id="courseName"
-                                placeholder="Enter course name" required>
+                            <input type="text" id="courseName" placeholder="Enter course name" required>
                         </div>
-
                         <button type="submit">Add Course</button>
-
                     </form>
-
                     <p id="courseMessage" class="message"></p>
-
                     <h3 class="subheading">Available Courses</h3>
-
                     <div id="courseList" class="course-list"></div>
-
                 </div>
-
             </section>
 
             <!-- SETTINGS -->
             <section id="settings" class="content-section hidden">
-
                 <h2>Settings</h2>
-
                 <div class="panel">
-
                     <h3>Administrator Settings</h3>
-
                     <form id="adminForm">
-
                         <div class="form-group">
                             <label for="newUsername">New Username</label>
                             <input type="text" id="newUsername" required>
                         </div>
-
                         <div class="form-group">
                             <label for="newPassword">New Password</label>
-                            <input type="password" id="newPassword"
-                                placeholder="Enter new password" required>
+                            <input type="password" id="newPassword" placeholder="Enter new password" required>
                         </div>
-
                         <button type="submit">Update Credentials</button>
-
                     </form>
-
                     <p id="settingsMessage" class="message"></p>
-
                 </div>
-
             </section>
 
-            <footer>
-                <p>© 2026 StudentHub. All Rights Reserved.</p>
-            </footer>
-
+            <footer><p>© 2026 StudentHub. All Rights Reserved.</p></footer>
         </main>
-
     </div>
-
     <script src="script.js"></script>
-
 </body>
 </html>
