@@ -1,7 +1,9 @@
+// =====================================
+// STUDENTHUB ADMIN AUTHENTICATION - FINAL
+// =====================================
 
-// =====================================
-// STUDENTHUB ADMIN AUTHENTICATION
-// =====================================
+// Backend URL - Live Vercel Backend
+const API_BASE_URL = "https://student-management-backend-topaz.vercel.app";
 
 // Default Admin Credentials
 const DEFAULT_ADMIN = {
@@ -9,7 +11,6 @@ const DEFAULT_ADMIN = {
     password: "Aishu812!",
     name: "Administrator"
 };
-
 
 // =====================================
 // INITIALIZE ADMIN ACCOUNT
@@ -59,7 +60,6 @@ function getAdmin() {
     }
 }
 
-
 // =====================================
 // LOGIN FUNCTION
 // =====================================
@@ -85,7 +85,6 @@ function login(username, password) {
     return false;
 }
 
-
 // =====================================
 // LOGOUT FUNCTION
 // =====================================
@@ -97,7 +96,6 @@ function logout() {
 
     window.location.href = "login.html";
 }
-
 
 // =====================================
 // CHECK LOGIN STATUS
@@ -114,7 +112,6 @@ function checkLogin() {
 
     return true;
 }
-
 
 // =====================================
 // LOGIN FORM EVENT
