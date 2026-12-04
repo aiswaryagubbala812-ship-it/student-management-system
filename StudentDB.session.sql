@@ -1,0 +1,155 @@
+-- CREATE DATABASE IF NOT EXISTS StudentHubDB;
+-- SHOW DATABASES;
+-- USE studenthubdb;
+-- SHOW TABLES;
+SHOW DATABASES;
+
+-- CREATE DATABASE IF NOT EXISTS StudentHubDB;
+
+-- USE StudentHubDB;
+
+-- CREATE TABLE IF NOT EXISTS students (
+--     id INT AUTO_INCREMENT PRIMARY KEY,
+--     name VARCHAR(100) NOT NULL,
+--     email VARCHAR(100),
+--     course VARCHAR(100)
+-- );
+
+-- SHOW TABLES;
+-- SELECT 1 AS test;
+-- USE StudentHubDB;
+
+-- CREATE TABLE IF NOT EXISTS students (
+--     id INT AUTO_INCREMENT PRIMARY KEY,
+--     name VARCHAR(100) NOT NULL,
+--     email VARCHAR(100),
+--     course VARCHAR(100)
+-- );
+-- SHOW TABLES;
+-- USE StudentHubDB;
+
+-- INSERT INTO students (name, email, course)
+-- VALUES
+-- ('Aiswarya', 'aiswaryagubbala812.com', 'Python'),
+-- ('Bindu', 'bindunowly@gmail.com', 'JavaScript'),
+-- ('Prahallad', 'prahallad@gmail.com', 'SQL');
+
+-- SELECT * FROM students;
+-- USE StudentHubDB;
+
+-- CREATE TABLE IF NOT EXISTS courses (
+--     course_id INT AUTO_INCREMENT PRIMARY KEY,
+--     course_name VARCHAR(100) NOT NULL,
+--     duration VARCHAR(50),
+--     fee DECIMAL(10,2)
+-- );
+-- SELECT * FROM courses;
+-- SHOW TABLES;
+-- USE StudentHubDB;
+
+-- CREATE TABLE IF NOT EXISTS enrollments (
+--     enrollment_id INT AUTO_INCREMENT PRIMARY KEY,
+--     student_id INT,
+--     course_id INT,
+--     enrollment_date DATE,
+--     FOREIGN KEY (student_id) REFERENCES students(id),
+--     FOREIGN KEY (course_id) REFERENCES courses(course_id)
+-- );
+-- SHOW TABLES;
+-- USE StudentHubDB;
+
+-- INSERT INTO enrollments
+-- (student_id, course_id, enrollment_date)
+-- VALUES
+-- (1, 1, '2026-12-03'),
+-- (2, 2, '2026-12-03'),
+-- (3, 3, '2026-12-03');
+-- SELECT * FROM enrollments;
+-- SELECT
+--     students.name,
+--     students.email,
+--     courses.course_name,
+--     enrollments.enrollment_date
+-- FROM enrollments
+-- INNER JOIN students
+-- ON enrollments.student_id = students.id
+-- INNER JOIN courses
+-- ON enrollments.course_id = courses.course_id;
+-- SELECT * FROM students;
+-- SELECT * FROM courses;
+-- USE StudentHubDB;
+
+-- INSERT INTO courses (course_name, duration, fee)
+-- VALUES
+-- ('Python', '3 Months', 5000),
+-- ('JavaScript', '2 Months', 4000),
+-- ('SQL', '1 Month', 2500),
+-- ('React JS', '3 Months', 6000);
+-- SELECT * FROM courses;
+-- USE StudentHubDB;
+
+-- INSERT INTO students (name, email, course)
+-- VALUES
+-- ('aishu', 'aishugubbala1@gmail.com', 'Python'),
+-- ('Bindu', 'nowlybindu@gmail.com', 'JavaScript'),
+-- ('Prahallad', 'saiprahallad18@gmail.com', 'SQL');
+-- SELECT * FROM students;
+-- SELECT * FROM courses;
+-- INSERT INTO enrollments
+-- (student_id, course_id, enrollment_date)
+-- VALUES
+-- (1, 1, '2026-12-03'),
+-- (2, 2, '2026-12-03'),
+-- (3, 3, '2026-12-03');
+-- USE StudentHubDB;
+
+-- SELECT
+--     students.name,
+--     students.email,
+--     courses.course_name,
+--     enrollments.enrollment_date
+-- FROM enrollments
+-- INNER JOIN students
+-- ON enrollments.student_id = students.id
+-- INNER JOIN courses
+-- ON enrollments.course_id = courses.course_id;
+-- SELECT * FROM students
+-- WHERE name = 'Rahul';
+-- UPDATE students
+-- SET course = 'React JS'
+-- WHERE name = 'Rahul';
+-- SELECT * FROM students;
+-- SELECT * FROM students
+-- WHERE course = 'Python';
+-- SELECT COUNT(*) AS total_students
+-- FROM students;
+-- SELECT * FROM students
+-- ORDER BY name ASC;
+-- USE StudentHubDB;
+
+-- UPDATE students
+-- SET email = 'rahul123@gmail.com'
+-- WHERE name = 'Rahul';
+-- SELECT * FROM students;
+-- INSERT INTO students (name, email, course)
+-- VALUES ('TestStudent', 'test@gmail.com', 'Python');
+-- DELETE FROM students
+-- WHERE name = 'TestStudent';
+-- SELECT * FROM students;
+-- SELECT
+--     course,
+--     COUNT(*) AS total_students
+-- FROM students
+-- GROUP BY course;
+-- USE StudentHubDB;
+-- DESCRIBE students;
+-- SELECT * FROM students;
+-- SELECT DATABASE();
+-- USE StudentHubDB;
+-- SELECT DATABASE();
+-- SHOW TABLES FROM StudentHubDB;
+-- SELECT
+--     course,
+--     COUNT(*) AS total_students
+-- FROM StudentHubDB.students
+-- GROUP BY course;
