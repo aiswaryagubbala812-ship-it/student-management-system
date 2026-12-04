@@ -3,8 +3,8 @@ const mongoose = require("mongoose");
 const cors = require("cors");
 require("dotenv").config();
 
-const authRouter = require("./routes/auth");
-const notesRouter = require("./routes/notes");
+const authRouter = require("./auth");
+const notesRouter = require("./notes");
 
 const app = express();
 
