@@ -1,47 +1,52 @@
 const express = require('express');
+const mongoose = require('mongoose');
 const cors = require('cors');
-const mysql = require('mysql2');
+const path = require('path');
 require('dotenv').config();
 
 const app = express();
 app.use(cors());
 app.use(express.json());
+app.use(express.static(path.join(__dirname, '..')));
 
-const db = mysql.createConnection({
-  host: 'localhost',
-  user: 'root',
-  password: 'Aishu812!',
-  database: 'studentdb',
-  allowPublicKeyRetrieval: true
+// MongoDB Connect
+mongoose.connect(process.env.MONGO_URI)
+  .then(() => console.log('MongoDB Connected'))
+  .catch(err => console.log(err));
+
+// Student Model
+const studentSchema = new mongoose.Schema({
+  name: String,
+  rollNo: String,
+  email: String,
+  course: String,
+  age: Number
 });
+const Student = mongoose.model('Student', studentSchema);
 
-db.connect(err => {
-  if (err) {
-    console.log('MySQL Error:', err.message);
-  } else {
-    console.log('MySQL Connected!');
-  }
-});
-
+// Homepage - Frontend chupinchali
 app.get('/', (req, res) => {
-  res.sendFile(__dirname + '/index.html');
+  res.sendFile(path.join(__dirname, '..', 'index.html'));
 });
 
-app.get('/api/students', (req, res) => {
-  db.query('SELECT * FROM students', (err, results) => {
-    if (err) return res.json(err);
-    res.json(results);
-  });
+// Get All Students
+app.get('/api/students', async (req, res) => {
+  const students = await Student.find();
+  res.json(students);
 });
 
-app.post('/api/students', (req, res) => {
-  const { name, email, course } = req.body;
-  db.query('INSERT INTO students (name, email, course) VALUES (?, ?, ?)', [name, email, course], (err, result) => {
-    if (err) return res.json(err);
-    res.json({ message: 'Student added!', id: result.insertId });
-  });
+// Add Student
+app.post('/api/students', async (req, res) => {
+  const student = new Student(req.body);
+  await student.save();
+  res.json(student);
 });
 
-app.listen(5000, () => {
-  console.log('Server running on http://localhost:5000');
+// Delete Student
+app.delete('/api/students/:id', async (req, res) => {
+  await Student.findByIdAndDelete(req.params.id);
+  res.json({ message: 'Deleted' });
 });
+
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => console.log(`Server running on ${PORT}`));
